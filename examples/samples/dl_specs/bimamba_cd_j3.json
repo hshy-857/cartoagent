@@ -1,0 +1,178 @@
+{
+  "id": "15_bimamba_cd_spec",
+  "plate": {
+    "paper": "double",
+    "width_mm": 180.0,
+    "canvas_h_mm": 108.0,
+    "theme": "atlas",
+    "kicker": "DECLARATIVE DL SPEC · ARCHETYPE J1/J3 · REMOTE SENSING CHANGE DETECTION",
+    "title": "BiMamba-CDNet 双时相遥感变化检测网络",
+    "subtitle": "孪生四向状态空间编码与跨尺度差分注意力门控 | Siamese SS2D-Mamba & Temporal Diff-Gate",
+    "caption": "图 15  BiMamba-CDNet 网络总体架构（由声明式 JSON 规范自动渲染）。(a) 权重共享孪生主干提取双时相多尺度特征并经渐进金字塔解码输出变化掩膜；(b) 空谱四向交叉扫描 VSS 块；(c) 时相差分跨尺度注意力门控。",
+    "source": "规范：datasets/J_dl_arch/data/spec_rs_change_mamba.json ｜ 引擎：cartoagent.dl_arch (carto dl-render) ｜ 对标：ISPRS JPRS 2025",
+    "header": 30.0,
+    "footer": 19.0
+  },
+  "chevrons": {
+    "x": 0.0,
+    "y": 101.2,
+    "w": 164.0,
+    "h": 5.2,
+    "stages": [
+      ["Stage I · 双时相孪生特征编码", "encoder"],
+      ["Stage II · 时相差分与注意力门控", "attention"],
+      ["Stage III · 跨层融合与渐进解码", "decoder"]
+    ]
+  },
+  "zoom_projections": [
+    {
+      "src_rect": [47.2, 58.6, 7.6, 6.2],
+      "dst_rect": [0.0, 10.2, 86.0, 38.5],
+      "color": "#277953",
+      "direction": "down"
+    },
+    {
+      "src_rect": [80.8, 68.0, 17.0, 8.8],
+      "dst_rect": [90.0, 10.2, 74.0, 38.5],
+      "color": "#6345A8",
+      "direction": "down"
+    }
+  ],
+  "zones": [
+    {
+      "x": 0.0,
+      "y": 53.2,
+      "w": 164.0,
+      "h": 46.2,
+      "title": "(a) 双时相孪生主干与渐进差分金字塔解码",
+      "subtitle": "MACRO SIAMESE PIPELINE",
+      "style": "encoder"
+    },
+    {
+      "x": 0.0,
+      "y": 10.2,
+      "w": 86.0,
+      "h": 38.5,
+      "title": "(b) 空谱四向扫描块 · SS2D-VSS",
+      "subtitle": "MICRO BLOCK",
+      "style": "physics",
+      "dashed": true
+    },
+    {
+      "x": 90.0,
+      "y": 10.2,
+      "w": 74.0,
+      "h": 38.5,
+      "title": "(c) 时相差分注意力门控 · Diff-Gate",
+      "subtitle": "MICRO BLOCK",
+      "style": "attention",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {"kind": "thumbnail", "x": 3.2, "y": 78.2, "w": 10.2, "h": 10.2, "subkind": "rs_rgb", "label": "$T_1$ 光学影像", "seed": 14},
+    {"kind": "thumbnail", "x": 3.2, "y": 57.5, "w": 10.2, "h": 10.2, "subkind": "rs_rgb", "label": "$T_2$ 光学影像", "dim": "$H\\times W\\times 3$", "seed": 91},
+
+    {"kind": "cuboid", "x": 19.5, "y": 78.6, "w": 4.2, "h": 9.0, "depth": 2.2, "color": "#2B6CB0", "label": "$F_1^a$", "dim": "$H/4\\cdot 64$", "dim_pos": "top"},
+    {"kind": "frustum", "x": 28.2, "y": 79.4, "w": 5.8, "h_left": 7.6, "h_right": 5.4, "color": "#2B6CB0", "label": "VSS"},
+    {"kind": "cuboid", "x": 38.0, "y": 79.6, "w": 5.4, "h": 7.0, "depth": 2.3, "color": "#2B6CB0", "label": "$F_2^a$", "dim": "$H/8\\cdot 128$", "dim_pos": "bottom"},
+    {"kind": "frustum", "x": 48.0, "y": 80.2, "w": 5.8, "h_left": 6.0, "h_right": 4.2, "color": "#277953", "label": "VSS"},
+    {"kind": "cuboid", "x": 58.2, "y": 80.2, "w": 6.8, "h": 5.4, "depth": 2.4, "color": "#1E4E8C", "label": "$F_3^a$", "dim": "$H/16\\cdot 256$", "dim_pos": "top"},
+
+    {"kind": "cuboid", "x": 19.5, "y": 58.0, "w": 4.2, "h": 9.0, "depth": 2.2, "color": "#2B6CB0", "label": "$F_1^b$"},
+    {"kind": "frustum", "x": 28.2, "y": 58.8, "w": 5.8, "h_left": 7.6, "h_right": 5.4, "color": "#2B6CB0", "label": "VSS"},
+    {"kind": "cuboid", "x": 38.0, "y": 59.0, "w": 5.4, "h": 7.0, "depth": 2.3, "color": "#2B6CB0", "label": "$F_2^b$"},
+    {"kind": "frustum", "x": 48.0, "y": 59.6, "w": 5.8, "h_left": 6.0, "h_right": 4.2, "color": "#277953", "label": "VSS"},
+    {"kind": "cuboid", "x": 58.2, "y": 59.8, "w": 6.8, "h": 5.4, "depth": 2.4, "color": "#1E4E8C", "label": "$F_3^b$"},
+
+    {"kind": "operator", "cx": 74.0, "cy": 72.4, "op": "sub"},
+    {"kind": "block", "x": 81.5, "y": 68.6, "w": 15.6, "h": 7.6, "title": "Diff-Gate", "lines": ["$|F_3^a - F_3^b|$"], "style": "attention"},
+
+    {"kind": "frustum", "x": 102.0, "y": 68.8, "w": 6.2, "h_left": 4.8, "h_right": 7.4, "color": "#C26428", "label": "Up2"},
+    {"kind": "operator", "cx": 113.8, "cy": 72.4, "op": "concat"},
+    {"kind": "cuboid", "x": 119.2, "y": 68.6, "w": 5.2, "h": 7.4, "depth": 2.2, "color": "#C26428", "label": "$D_2$", "dim": "$H/8\\cdot 128$"},
+    {"kind": "frustum", "x": 129.2, "y": 67.8, "w": 6.4, "h_left": 6.0, "h_right": 9.0, "color": "#C26428", "label": "Up4"},
+    {"kind": "thumbnail", "x": 141.0, "y": 68.2, "w": 10.2, "h": 10.2, "subkind": "seg_mask", "label": "变化图 $\\hat{Y}$", "dim": "$H\\times W\\times 1$"},
+    {"kind": "loss", "x": 135.5, "y": 55.6, "w": 25.5, "h": 5.8, "tex": "$\\mathcal{L}_{\\mathrm{BCE}} + \\lambda\\mathcal{L}_{\\mathrm{Dice}}$", "tag": "L"},
+
+    {"kind": "token_strip", "x": 3.4, "y": 21.5, "w": 3.2, "h": 11.2, "n_cells": 5, "vertical": true, "color": "#277953", "dim": "$C$"},
+    {"kind": "block", "x": 10.4, "y": 23.8, "w": 9.0, "h": 6.8, "title": "LN", "style": "physics"},
+    {"kind": "block", "x": 24.0, "y": 30.8, "w": 20.5, "h": 6.6, "title": "Linear + DWConv", "style": "physics"},
+    {"kind": "cross_scan", "x": 49.0, "y": 29.2, "size": 9.2, "n": 3, "color": "#277953", "label": "4-Dir S6"},
+    {"kind": "block", "x": 26.5, "y": 15.8, "w": 18.5, "h": 6.4, "title": "Linear + SiLU", "style": "gate"},
+    {"kind": "operator", "cx": 64.2, "cy": 26.8, "op": "mul"},
+    {"kind": "block", "x": 69.2, "y": 23.6, "w": 9.2, "h": 6.4, "title": "Proj", "style": "physics"},
+    {"kind": "operator", "cx": 82.2, "cy": 26.8, "op": "add"},
+
+    {"kind": "cuboid", "x": 93.6, "y": 31.8, "w": 3.6, "h": 5.8, "depth": 1.6, "color": "#6345A8", "label": "$Q$"},
+    {"kind": "cuboid", "x": 93.6, "y": 23.2, "w": 3.6, "h": 5.8, "depth": 1.6, "color": "#2B6CB0", "label": "$K$"},
+    {"kind": "cuboid", "x": 93.6, "y": 14.6, "w": 3.6, "h": 5.8, "depth": 1.6, "color": "#C26428", "label": "$V$"},
+    {"kind": "operator", "cx": 106.5, "cy": 29.2, "op": "mul"},
+    {"kind": "operator", "cx": 115.0, "cy": 29.2, "op": "softmax"},
+    {"kind": "matrix", "x": 121.0, "y": 24.6, "size": 9.0, "n": 5, "label": "$W$", "dim": "$N\\times N$"},
+    {"kind": "operator", "cx": 137.0, "cy": 20.5, "op": "mul"},
+    {"kind": "block", "x": 143.5, "y": 17.0, "w": 17.2, "h": 7.2, "title": "Gate-Proj", "lines": ["$\\hat{F}_3 \\in \\mathbb{R}^{C}$"], "style": "attention"}
+  ],
+  "wires": [
+    {"points": [[13.8, 83.2], [19.2, 83.2]], "kind": "flow"},
+    {"points": [[25.2, 83.2], [28.0, 83.2]], "kind": "flow"},
+    {"points": [[35.0, 83.2], [37.8, 83.2]], "kind": "flow"},
+    {"points": [[45.0, 83.2], [47.8, 83.2]], "kind": "flow"},
+    {"points": [[54.8, 83.2], [58.0, 83.2]], "kind": "flow"},
+
+    {"points": [[13.8, 62.5], [19.2, 62.5]], "kind": "flow"},
+    {"points": [[25.2, 62.5], [28.0, 62.5]], "kind": "flow"},
+    {"points": [[35.0, 62.5], [37.8, 62.5]], "kind": "flow"},
+    {"points": [[45.0, 62.5], [47.8, 62.5]], "kind": "flow"},
+    {"points": [[54.8, 62.5], [58.0, 62.5]], "kind": "flow"},
+
+    {"points": [[31.1, 78.5], [31.1, 67.6]], "kind": "shared", "both": true, "label": "Shared", "label_pos": [31.1, 73.0]},
+
+    {"points": [[67.0, 83.0], [74.0, 83.0], [74.0, 74.6]], "kind": "flow"},
+    {"points": [[67.0, 62.5], [74.0, 62.5], [74.0, 70.2]], "kind": "flow"},
+    {"points": [[76.2, 72.4], [81.3, 72.4]], "kind": "flow"},
+    {"points": [[97.3, 72.4], [101.8, 72.4]], "kind": "flow"},
+    {"points": [[109.2, 72.4], [111.6, 72.4]], "kind": "flow"},
+    {"points": [[116.0, 72.4], [119.0, 72.4]], "kind": "flow"},
+    {"points": [[126.2, 72.4], [129.0, 72.4]], "kind": "flow"},
+    {"points": [[136.6, 72.4], [140.8, 72.4]], "kind": "flow"},
+
+    {"points": [[41.5, 88.2], [41.5, 91.2], [113.8, 91.2], [113.8, 74.6]], "kind": "skip", "label": "Skip $|F_2^a - F_2^b|$", "label_pos": [78.0, 89.4]},
+    {"points": [[151.4, 68.0], [151.4, 61.6]], "kind": "loss"},
+
+    {"points": [[6.8, 27.2], [10.2, 27.2]], "kind": "flow"},
+    {"points": [[19.6, 27.2], [21.6, 27.2], [21.6, 34.1], [23.8, 34.1]], "kind": "flow"},
+    {"points": [[19.6, 27.2], [21.6, 27.2], [21.6, 19.0], [26.3, 19.0]], "kind": "flow"},
+    {"points": [[44.7, 34.1], [48.8, 34.1]], "kind": "flow"},
+    {"points": [[58.4, 33.8], [64.2, 33.8], [64.2, 29.0]], "kind": "flow"},
+    {"points": [[45.2, 19.0], [64.2, 19.0], [64.2, 24.6]], "kind": "flow"},
+    {"points": [[66.4, 26.8], [69.0, 26.8]], "kind": "flow"},
+    {"points": [[78.6, 26.8], [80.0, 26.8]], "kind": "flow"},
+    {"points": [[8.4, 27.2], [8.4, 40.4], [82.2, 40.4], [82.2, 29.0]], "kind": "skip"},
+
+    {"points": [[98.6, 34.8], [106.5, 34.8], [106.5, 31.4]], "kind": "flow"},
+    {"points": [[98.6, 26.2], [106.5, 26.2], [106.5, 27.0]], "kind": "flow"},
+    {"points": [[108.7, 29.2], [112.8, 29.2]], "kind": "flow"},
+    {"points": [[117.2, 29.2], [120.8, 29.2]], "kind": "flow"},
+    {"points": [[130.2, 29.2], [137.0, 29.2], [137.0, 22.7]], "kind": "flow"},
+    {"points": [[98.6, 17.5], [137.0, 17.5], [137.0, 18.3]], "kind": "flow"},
+    {"points": [[139.2, 20.5], [143.3, 20.5]], "kind": "flow"}
+  ],
+  "legend": {
+    "x": 0.0,
+    "y": 0.6,
+    "w": 164.0,
+    "h": 7.0,
+    "title": "Legend",
+    "items": [
+      ["cuboid", "2.5D 特征张量"],
+      ["frustum", "上下采样块"],
+      ["sub", "时相差分"],
+      ["mul", "门控/矩阵乘"],
+      ["concat", "通道拼接"],
+      ["flow", "前向数据流"],
+      ["skip", "跳跃/残差连接"],
+      ["shared", "孪生权重共享"]
+    ]
+  }
+}

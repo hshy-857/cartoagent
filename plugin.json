@@ -1,0 +1,12 @@
+{
+  "name": "cartoagent",
+  "displayName": "CartoAgent · GIS & Deep Learning Publication Studio",
+  "version": "0.3.0",
+  "description": "Publication-grade GIS thematic cartography (headless PyQGIS x Figma) and ISPRS-standard 2.5D/3D Deep Learning Network Architecture diagram skill with deterministic pixel-collision auditing.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use dl-architecture-studio to draw an ISPRS-grade U-Net + Mamba architecture diagram with 2.5D feature cuboids and micro-block zoom-ins",
+    "Use dl-architecture-studio to convert my PyTorch nn.Module file into a publication-ready vector architecture figure (PNG/PDF/SVG)",
+    "Use cartography-studio to render a publication-grade relief or choropleth thematic map plate with strict quality audit"
+  ]
+}

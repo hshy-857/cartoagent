@@ -1,0 +1,154 @@
+{
+  "id": "16_chronomem_j5_spec",
+  "plate": {
+    "paper": "double",
+    "width_mm": 180.0,
+    "canvas_h_mm": 108.0,
+    "theme": "atlas",
+    "kicker": "DEEP LEARNING ARCHITECTURE · ARCHETYPE J5 · TEMPORAL MEMORY & CONDITIONAL TRIGGER",
+    "title": "ChronoMem-Net 时序遥感记忆检索与条件重排网络",
+    "subtitle": "多时相记忆库读写 × 条件触发重排闭环 | Temporal Memory Bank & Triggered Reranking",
+    "caption": "图 16  ChronoMem-Net 时序记忆网络架构。(a) 多时相序列经骨干提取特征并检索历史记忆库，由不确定性门控动态触发 Top-K 精细重排与记忆晋升闭环；(b) 时空记忆交叉注意力微结构；(c) 置信度分布触发与重排监督。",
+    "source": "参考原型：ISPRS JPRS 2025 (06.033 / 07.032 / 07.036) ｜ 规范：data1/01_DL_Architectures_J1_J6/J5_temporal_memory_trigger/arch_spec.json",
+    "header": 30.0,
+    "footer": 19.0
+  },
+  "chevrons": {
+    "x": 0.0,
+    "y": 101.2,
+    "w": 164.0,
+    "h": 5.2,
+    "stages": [
+      ["Stage I · 多时相序列编码", "encoder"],
+      ["Stage II · 记忆库检索与条件触发", "attention"],
+      ["Stage III · 动态重排与记忆更新闭环", "fusion"]
+    ]
+  },
+  "zoom_projections": [
+    {
+      "src_rect": [42.2, 71.2, 23.6, 11.6],
+      "dst_rect": [0.0, 10.2, 85.0, 38.5],
+      "color": "#6345A8",
+      "direction": "down"
+    },
+    {
+      "src_rect": [73.2, 71.2, 24.6, 11.6],
+      "dst_rect": [89.0, 10.2, 75.0, 38.5],
+      "color": "#C26428",
+      "direction": "down"
+    }
+  ],
+  "zones": [
+    {
+      "x": 0.0,
+      "y": 53.2,
+      "w": 164.0,
+      "h": 46.2,
+      "title": "(a) 时序记忆检索、条件触发重排与记忆晋升闭环",
+      "subtitle": "TEMPORAL MEMORY & TRIGGER LOOP",
+      "style": "encoder"
+    },
+    {
+      "x": 0.0,
+      "y": 10.2,
+      "w": 85.0,
+      "h": 38.5,
+      "title": "(b) 时空记忆读取 · Space-Time Memory Attn",
+      "subtitle": "MICRO BLOCK",
+      "style": "attention",
+      "dashed": true
+    },
+    {
+      "x": 89.0,
+      "y": 10.2,
+      "w": 75.0,
+      "h": 38.5,
+      "title": "(c) 不确定性条件触发重排 · Trigger Rerank",
+      "subtitle": "MICRO BLOCK",
+      "style": "fusion",
+      "dashed": true
+    }
+  ],
+  "nodes": [
+    {"kind": "thumbnail", "x": 3.2, "y": 71.2, "w": 10.5, "h": 10.5, "subkind": "rs_rgb", "stack": 3, "label": "时序帧 $I_{1..t}$", "dim": "$T\\times H\\times W$", "seed": 64},
+    {"kind": "frustum", "x": 19.2, "y": 72.4, "w": 6.6, "h_left": 9.2, "h_right": 6.2, "color": "#2B6CB0", "label": "Stem"},
+    {"kind": "cuboid", "x": 29.8, "y": 72.5, "w": 5.8, "h": 8.0, "depth": 2.2, "color": "#2B6CB0", "label": "$F_t$", "dim": "$H/8\\cdot 256$"},
+
+    {"kind": "token_strip", "x": 43.2, "y": 87.2, "w": 21.5, "h": 3.5, "n_cells": 7, "color": "#277953", "cls_color": "#B7811E", "label": "Memory Bank $\\mathcal{M}_{1..K}$"},
+    {"kind": "block", "x": 43.0, "y": 72.0, "w": 22.0, "h": 10.0, "title": "Memory Read", "lines": ["历史键值检索"], "style": "attention"},
+
+    {"kind": "block", "x": 74.0, "y": 72.0, "w": 23.0, "h": 10.0, "title": "Trigger Gate", "lines": ["$u_t > \\tau$ 激活重排"], "style": "gate"},
+    {"kind": "block", "x": 104.5, "y": 80.5, "w": 22.0, "h": 8.8, "title": "Top-K Rerank", "lines": ["细粒度几何校验"], "style": "fusion"},
+    {"kind": "operator", "cx": 132.8, "cy": 77.0, "op": "add"},
+    {"kind": "frustum", "x": 138.0, "y": 72.8, "w": 6.2, "h_left": 5.6, "h_right": 8.6, "color": "#C26428", "label": "Dec"},
+    {"kind": "thumbnail", "x": 149.0, "y": 71.8, "w": 10.5, "h": 10.5, "subkind": "seg_mask", "label": "时序预测 $\\hat{Y}_t$", "dim": "$H\\times W$"},
+
+    {"kind": "block", "x": 92.0, "y": 56.2, "w": 34.5, "h": 7.2, "title": "Memory Promotion (高置信帧入库)", "style": "physics"},
+
+    {"kind": "cuboid", "x": 3.8, "y": 31.6, "w": 3.8, "h": 5.8, "depth": 1.6, "color": "#2B6CB0", "label": "$Q_t$"},
+    {"kind": "cuboid", "x": 3.8, "y": 23.0, "w": 3.8, "h": 5.8, "depth": 1.6, "color": "#277953", "label": "$K_m$"},
+    {"kind": "cuboid", "x": 3.8, "y": 14.4, "w": 3.8, "h": 5.8, "depth": 1.6, "color": "#C26428", "label": "$V_m$"},
+    {"kind": "operator", "cx": 18.0, "cy": 29.0, "op": "mul"},
+    {"kind": "operator", "cx": 27.5, "cy": 29.0, "op": "softmax"},
+    {"kind": "matrix", "x": 34.8, "y": 24.4, "size": 9.2, "n": 5, "label": "$W_{tm}$", "dim": "$N\\times K$"},
+    {"kind": "operator", "cx": 52.0, "cy": 20.5, "op": "mul"},
+    {"kind": "block", "x": 58.5, "y": 17.2, "w": 15.5, "h": 6.8, "title": "Mem-Proj", "style": "attention"},
+    {"kind": "operator", "cx": 79.8, "cy": 20.5, "op": "add"},
+
+    {"kind": "token_strip", "x": 92.8, "y": 22.0, "w": 3.2, "h": 11.5, "n_cells": 5, "vertical": true, "color": "#C26428", "dim": "Top-$K$"},
+    {"kind": "thumbnail", "x": 100.8, "y": 23.5, "w": 16.5, "h": 10.5, "subkind": "gaussian_align", "label": "不确定性分布 $p(u_t)$"},
+    {"kind": "operator", "cx": 123.5, "cy": 28.5, "op": "sigmoid"},
+    {"kind": "frustum", "x": 129.2, "y": 24.6, "w": 8.0, "h_left": 7.6, "h_right": 5.0, "color": "#C26428", "label": "Rerank"},
+    {"kind": "block", "x": 142.0, "y": 25.0, "w": 18.8, "h": 7.2, "title": "Refined $z_t^*$", "style": "fusion"},
+    {"kind": "loss", "x": 116.5, "y": 12.8, "w": 44.2, "h": 6.0, "tex": "$\\mathcal{L}_{\\mathrm{track}} + \\alpha\\mathcal{L}_{\\mathrm{trig}} + \\beta\\mathcal{L}_{\\mathrm{mem}}$", "tag": "L"}
+  ],
+  "wires": [
+    {"points": [[16.2, 77.0], [19.0, 77.0]], "kind": "flow"},
+    {"points": [[26.8, 77.0], [29.5, 77.0]], "kind": "flow"},
+    {"points": [[37.4, 77.0], [42.8, 77.0]], "kind": "flow"},
+    {"points": [[54.0, 87.0], [54.0, 82.2]], "kind": "aux"},
+    {"points": [[65.2, 77.0], [73.8, 77.0]], "kind": "flow"},
+
+    {"points": [[85.5, 82.2], [85.5, 85.0], [104.2, 85.0]], "kind": "skip", "label": "If Active", "label_pos": [94.8, 86.8]},
+    {"points": [[126.7, 85.0], [132.8, 85.0], [132.8, 79.2]], "kind": "skip"},
+    {"points": [[97.2, 74.5], [132.8, 74.5], [132.8, 74.8]], "kind": "inference", "label": "Fast Bypass", "label_pos": [114.5, 72.6]},
+
+    {"points": [[135.0, 77.0], [137.8, 77.0]], "kind": "flow"},
+    {"points": [[145.2, 77.0], [148.8, 77.0]], "kind": "flow"},
+    {"points": [[159.6, 77.0], [161.5, 77.0], [161.5, 59.8], [126.8, 59.8]], "kind": "aux", "label": "Feedback", "label_pos": [144.0, 61.5]},
+    {"points": [[91.8, 59.8], [39.5, 59.8], [39.5, 89.0], [43.0, 89.0]], "kind": "aux"},
+
+    {"points": [[9.0, 34.6], [18.0, 34.6], [18.0, 31.2]], "kind": "flow"},
+    {"points": [[9.0, 26.0], [18.0, 26.0], [18.0, 26.8]], "kind": "flow"},
+    {"points": [[20.2, 29.0], [25.3, 29.0]], "kind": "flow"},
+    {"points": [[29.7, 29.0], [34.5, 29.0]], "kind": "flow"},
+    {"points": [[44.2, 29.0], [52.0, 29.0], [52.0, 22.7]], "kind": "flow"},
+    {"points": [[9.0, 17.4], [52.0, 17.4], [52.0, 18.3]], "kind": "flow"},
+    {"points": [[54.2, 20.5], [58.3, 20.5]], "kind": "flow"},
+    {"points": [[74.2, 20.5], [77.6, 20.5]], "kind": "flow"},
+    {"points": [[12.5, 34.6], [12.5, 39.8], [79.8, 39.8], [79.8, 22.7]], "kind": "skip"},
+
+    {"points": [[96.2, 28.5], [100.5, 28.5]], "kind": "flow"},
+    {"points": [[117.6, 28.5], [121.3, 28.5]], "kind": "flow"},
+    {"points": [[125.7, 28.5], [129.0, 28.5]], "kind": "flow"},
+    {"points": [[138.2, 28.5], [141.8, 28.5]], "kind": "flow"},
+    {"points": [[151.4, 24.8], [151.4, 19.0]], "kind": "loss"}
+  ],
+  "legend": {
+    "x": 0.0,
+    "y": 0.6,
+    "w": 164.0,
+    "h": 7.0,
+    "title": "Legend",
+    "items": [
+      ["cuboid", "时序特征体"],
+      ["token", "记忆库槽位"],
+      ["matrix", "时空亲和矩阵"],
+      ["mul", "注意力加权"],
+      ["sigmoid", "触发门控"],
+      ["skip", "激活重排流"],
+      ["inference", "快速直通流"],
+      ["aux", "记忆晋升闭环"]
+    ]
+  }
+}

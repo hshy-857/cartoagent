@@ -1,0 +1,276 @@
+{
+  "sequential": {
+    "verdant": {
+      "colors": [
+        "#C7E8C0",
+        "#A2D39D",
+        "#2BA25E",
+        "#006D2C"
+      ],
+      "use": "single-variable choropleth, vegetation, suitability",
+      "source": "四级绿阶 palette sheet #02"
+    },
+    "violet": {
+      "colors": [
+        "#F0EAF8",
+        "#D2C1EB",
+        "#9B7CCC",
+        "#5E3EA1"
+      ],
+      "use": "cool sequential, density, intensity",
+      "source": "四级紫阶 palette sheet #04"
+    },
+    "ocean": {
+      "colors": [
+        "#EAF2F8",
+        "#C2D8E8",
+        "#74A3C4",
+        "#2E6C96",
+        "#173F5F"
+      ],
+      "use": "water, precipitation, cold quantitative ramps",
+      "source": "reference collection"
+    },
+    "terracotta": {
+      "colors": [
+        "#FBF0E4",
+        "#F0D2B4",
+        "#DCA06D",
+        "#B96A3C",
+        "#7E3B1F"
+      ],
+      "use": "warm sequential, drought, heat, soil",
+      "source": "reference collection"
+    },
+    "sand": {
+      "colors": [
+        "#FAF7EE",
+        "#EFE6CF",
+        "#DCC79B",
+        "#BE9E68",
+        "#8A6A3C"
+      ],
+      "use": "neutral sequential, elevation tints, backgrounds",
+      "source": "reference collection"
+    },
+    "slate": {
+      "colors": [
+        "#F2F4F5",
+        "#D5DBDE",
+        "#A7B3B9",
+        "#6E7F88",
+        "#3C4A52"
+      ],
+      "use": "neutral greys for context layers",
+      "source": "reference collection"
+    },
+    "plum": {
+      "colors": [
+        "#F7EDF3",
+        "#E8C9DC",
+        "#C98BB0",
+        "#96517E",
+        "#5E2C4E"
+      ],
+      "use": "magenta sequential, land-surface anomalies",
+      "source": "reference collection"
+    },
+    "dl_attention": {
+      "colors": [
+        "#F5F8FC",
+        "#CFE1F2",
+        "#7FB0D8",
+        "#3B7BB5",
+        "#C96A5B",
+        "#A8332A"
+      ],
+      "use": "2D attention/affinity matrix and feature activation heatmaps",
+      "source": "ISPRS JPRS 2025 30-figure DL architecture collection"
+    }
+  },
+  "diverging": {
+    "redblue": {
+      "colors": [
+        "#E87C79",
+        "#4A627A",
+        "#F0D0D1",
+        "#A7B2C8",
+        "#F7F7F7"
+      ],
+      "use": "trend / anomaly with neutral midpoint",
+      "source": "红蓝五色 palette sheet #03"
+    },
+    "rdbu": {
+      "colors": [
+        "#B2182B",
+        "#D6604D",
+        "#F4A582",
+        "#FDDBC7",
+        "#F7F7F7",
+        "#D1E5F0",
+        "#92C5DE",
+        "#4393C3",
+        "#2166AC"
+      ],
+      "use": "classic red-blue diverging, softened",
+      "source": "reference collection"
+    },
+    "tealorange": {
+      "colors": [
+        "#0B6E6E",
+        "#5FA8A2",
+        "#D9E8E4",
+        "#F6E3C4",
+        "#E0A458",
+        "#A85C1E"
+      ],
+      "use": "color-blind-safe diverging alternative",
+      "source": "reference collection"
+    }
+  },
+  "terrain": {
+    "hypsometric": {
+      "colors": [
+        "#2F6B4F",
+        "#5E8F5C",
+        "#96B26F",
+        "#C9CE8E",
+        "#E4D7A4",
+        "#DDB983",
+        "#C99465",
+        "#A9714F",
+        "#8A5A45",
+        "#EFEAE3"
+      ],
+      "use": "elevation tints, atlas terrain",
+      "source": "reference collection"
+    },
+    "hypsometric_arid": {
+      "colors": [
+        "#3E6B57",
+        "#7C9A63",
+        "#B3B97C",
+        "#D9CE9A",
+        "#E8D3A4",
+        "#DDB27E",
+        "#C98A5C",
+        "#A9633F",
+        "#E9E3D8"
+      ],
+      "use": "arid mountain belts",
+      "source": "reference collection"
+    }
+  },
+  "categorical": {
+    "landcover": {
+      "colors": [
+        "#F5E9A8",
+        "#BFE3E0",
+        "#2E7D4F",
+        "#8FBF6A",
+        "#D9C56A",
+        "#2F6FA8",
+        "#C0504D",
+        "#D9A7A0",
+        "#9C8AC4"
+      ],
+      "use": "land cover / land use",
+      "source": "land-use panel, locator figure"
+    },
+    "qualitative": {
+      "colors": [
+        "#4E79A7",
+        "#F28E2B",
+        "#59A14F",
+        "#E15759",
+        "#76B7B2",
+        "#EDC948",
+        "#B07AA1",
+        "#FF9DA7",
+        "#9C755F",
+        "#BAB0AC"
+      ],
+      "use": "generic categories (muted tableau)",
+      "source": "reference collection"
+    },
+    "urban": {
+      "colors": [
+        "#D8D3C8",
+        "#B9B3A5",
+        "#8E8778",
+        "#6A6355",
+        "#3F3A31"
+      ],
+      "use": "figure-ground building tints",
+      "source": "reference collection"
+    },
+    "dl_accents": {
+      "colors": [
+        "#2B6CB0",
+        "#277953",
+        "#C26428",
+        "#6345A8",
+        "#B83B4A",
+        "#B7811E",
+        "#5A6875"
+      ],
+      "use": "semantic module accents (encoder, physics/geom, fusion/decoder, attention, loss, gate, frozen)",
+      "source": "ISPRS JPRS 2025 30-figure DL architecture collection"
+    },
+    "dl_pastels": {
+      "colors": [
+        "#EDF4FA",
+        "#EDF7F1",
+        "#FDF3EB",
+        "#F4F0FA",
+        "#FCEFF1",
+        "#FEF8E7",
+        "#F3F5F7"
+      ],
+      "use": "low-saturation pastel functional module zones paired with dl_accents",
+      "source": "ISPRS JPRS 2025 30-figure DL architecture collection"
+    }
+  },
+  "bivariate": {
+    "risk_resilience": {
+      "rows": [
+        [
+          "#C85A59",
+          "#985356",
+          "#574249"
+        ],
+        [
+          "#E4ACAD",
+          "#AD9EA5",
+          "#62808B"
+        ],
+        [
+          "#E8E8E8",
+          "#B0D5DE",
+          "#65ACBE"
+        ]
+      ],
+      "source": "红蓝九宫格 palette sheet #05"
+    },
+    "density_green": {
+      "rows": [
+        [
+          "#B34A44",
+          "#9C6A62",
+          "#5E7F6A"
+        ],
+        [
+          "#D89C8B",
+          "#C3B7A4",
+          "#8FAE97"
+        ],
+        [
+          "#F0E6D8",
+          "#CDE0D2",
+          "#9BC7AC"
+        ]
+      ],
+      "source": "cartoagent bivariate system (warm density x cool green)"
+    }
+  }
+}

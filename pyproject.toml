@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cartoagent"
+version = "0.3.0"
+description = "Open-source Agent Skill & Python toolkit for publication-grade PyQGIS x Figma thematic maps and ISPRS-style 2.5D/3D Deep Learning Architecture diagrams"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "geopandas>=0.14",
+  "shapely>=2.0",
+  "pyproj>=3.5",
+  "pillow>=10.0",
+  "requests>=2.31",
+  "fonttools>=4.40",
+]
+
+[project.scripts]
+carto = "cartoagent.cli:main"
+
+[tool.setuptools]
+packages = ["cartoagent", "cartoagent.basemaps"]
+
+[tool.setuptools.package-data]
+cartoagent = ["assets/fonts/*.ttf"]

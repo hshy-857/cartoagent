@@ -1,0 +1,4 @@
+interface:
+  display_name: "CartoAgent Studio (GIS & DL Architecture)"
+  short_description: "Publication-grade PyQGIS x Figma thematic maps and ISPRS-style 2.5D/3D deep learning architecture diagrams."
+  default_prompt: "Use cartoagent to produce a publication-grade GIS thematic map or 2.5D deep learning network architecture plate and pass strict audit."

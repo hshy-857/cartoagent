@@ -1,0 +1,58 @@
+{
+  "skill_suite": "cartoagent",
+  "version": "0.3.0",
+  "evals": [
+    {
+      "id": "dl_j1_unet_zoom",
+      "skill": "dl-architecture-studio",
+      "prompt": "Use dl-architecture-studio to draw a 4-stage U-shaped encoder-decoder network (H/4·64 to H/32·512) for remote sensing building segmentation, with red skip connections and dashed zoom-in panels for a 3D dilated voxel block and a cross-scale Q/K/V attention gate.",
+      "assertions": [
+        "audit_dl_plate score >= 95",
+        "carto audit --strict PASS",
+        ">= 3 2.5D/3D tensor primitives",
+        "bottom Legend bar present"
+      ]
+    },
+    {
+      "id": "dl_j2_vlm_lora",
+      "skill": "dl-architecture-studio",
+      "prompt": "Use dl-architecture-studio to visualize a multimodal remote sensing VLM with paired RGB/SAR/DEM inputs, a frozen SigLIP backbone (snowflake icon), trainable spatial adapter and low-rank LoRA bypass (flame icon), and unit-hypersphere InfoNCE alignment.",
+      "assertions": [
+        "audit_dl_plate score >= 95",
+        "pure-vector frozen & trainable badges rendered",
+        "zero text collisions"
+      ]
+    },
+    {
+      "id": "dl_j3_declarative_json",
+      "skill": "dl-architecture-studio",
+      "prompt": "Render examples/samples/dl_specs/bimamba_cd_j3.json via carto dl-render --strict and verify PNG, PDF, and Figma-sanitized SVG outputs.",
+      "assertions": [
+        "exit code 0",
+        "audit_dl_plate 100/100 PASS",
+        "SVG has explicit px width/height/viewBox"
+      ]
+    },
+    {
+      "id": "gis_a_relief_qgis",
+      "skill": "cartography-studio",
+      "prompt": "Use cartography-studio to render a publication relief atlas plate from examples/samples/gis_relief with 4-direction Swiss hillshade, Chaikin-smoothed rivers with downstream curved PAL labels, a single-layer 28.2°N elevation profile, exterior-tick graticule, scale bar, north arrow, and altitudinal belts.",
+      "assertions": [
+        "audit_plate score >= 95",
+        "carto audit --strict PASS",
+        ".qgz project generated",
+        "single-layer unambiguous profile"
+      ]
+    },
+    {
+      "id": "gis_f_choropleth",
+      "skill": "cartography-studio",
+      "prompt": "Use cartography-studio to create a 5-class sequential choropleth map plate from examples/samples/gis_choropleth with explicit missing-data styling and Top-10 ranking bars.",
+      "assertions": [
+        "audit_plate PASS",
+        "carto audit --strict PASS",
+        "missing values explicitly distinguished in legend"
+      ]
+    }
+  ]
+}

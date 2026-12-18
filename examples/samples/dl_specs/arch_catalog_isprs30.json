@@ -1,0 +1,48 @@
+{
+  "collection": "ISPRS Journal of Photogrammetry and Remote Sensing (2025) - 30 Deep Learning Network Architecture Figures",
+  "source_issues": [
+    "科研绘图|深度学习网络架构图分享第1期 (10幅)",
+    "科研绘图|深度学习网络架构图分享第2期 (10幅)",
+    "科研绘图|深度学习网络架构图分享第3期 (10幅)"
+  ],
+  "archetypes": {
+    "J1": "Multi-Scale Encoder-Decoder / U-Net + Dashed Micro-Block Zoom-In",
+    "J2": "Multimodal RS Foundation / VLM + Frozen Backbone & Trainable LoRA/Adapter",
+    "J3": "Dual-Stream Siamese / Cross-Domain Alignment & Chevron Stage Flow",
+    "J4": "3D Point-Cloud / Rubik's Voxel Cube / Spatio-Temporal Graph Network",
+    "J5": "Temporal Memory & Conditional Trigger Retrieval-Reranking",
+    "J6": "Physics-Guided Neural Network & Hybrid Mixture-of-Experts"
+  },
+  "figures": [
+    {"id": 1, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.003", "archetype": "J2", "highlights": ["SigLIP-L/14 frozen", "Vision Perceiver MoE zoom-in", "LLaMA3 + trainable LoRA", "snowflake/flame icons"]},
+    {"id": 2, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.033", "archetype": "J5", "highlights": ["Vertical t1..t366 sequence", "pattern-coded FC/CNN squares", "red curved attention arcs", "right-side full legend"]},
+    {"id": 3, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.05.028", "archetype": "J2", "highlights": ["Multimodal RGB/SAR/HSI/DSM/MSI", "SAM-style Prompt/Mask decoder", "Frozen Transformer + Trainable Adapter zoom-in"]},
+    {"id": 4, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.07.010-macro", "archetype": "J1", "highlights": ["4-stage U-shape H/4..H/32", "2.5D spectral cuboids", "circular AIC/LF/DA pills", "red skip vs black flow"]},
+    {"id": 5, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.07.010-micro", "archetype": "J1", "highlights": ["CMB & LTGB micro zoom-in", "3D dilated voxel cube", "3D expanding/reduction frustums", "Q/K/V 3D tensor slices"]},
+    {"id": 6, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.020", "archetype": "J2", "highlights": ["Bottom-to-top Siamese ViT", "segmented [*,1,2..n] token strips", "bipartite MLP head icons"]},
+    {"id": 7, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.009", "archetype": "J3", "highlights": ["Dual iterative CIG blue vs FIG peach branches", "cross-branch diagonal wires with LaTeX tensor symbols"]},
+    {"id": 8, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.011", "archetype": "J1", "highlights": ["2.5D tilted stage planes", "exact HxWxC slab dimensions", "top operator symbol bar"]},
+    {"id": 9, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.06.024", "archetype": "J1", "highlights": ["Clean MGL Transformer block", "dashed token-strip boxes", "Conv+LeakyReLU stack"]},
+    {"id": 10, "issue": 1, "doi": "10.1016/j.isprsjprs.2025.07.002", "archetype": "J2", "highlights": ["(a) Training 3 pastel zones", "radial contrastive embedding circle", "(b) Zero-shot inference similarity bars"]},
+    {"id": 11, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.014-3.1", "archetype": "J4", "highlights": ["Facade point cloud (N,3)..(N,515)", "trapezoid EConv", "2D attention matrix grid W", "6-operator legend"]},
+    {"id": 12, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.014-3.2", "archetype": "J4", "highlights": ["Macro + 2 color zoom-in boxes", "Adaptive Reweighted Sampling point cloud", "KNN graph & strip pooling"]},
+    {"id": 13, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.011-vss", "archetype": "J1", "highlights": ["Mamba SS2D-S / SS2D-C", "4-direction cross-scan S6 grids", "3D hyperspectral HxWxB cubes"]},
+    {"id": 14, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.011-att", "archetype": "J1", "highlights": ["Coarse/Fine multi-head cross-attention", "stacked dashed MatMul-Softmax-MatMul cards"]},
+    {"id": 15, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.017", "archetype": "J3", "highlights": ["Domain-adaptive Faster R-CNN", "Source/Target 3D pyramids", "RAFA/FGM/CSM scatter & bipartite graph", "chevron banner"]},
+    {"id": 16, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.06.022", "archetype": "J3", "highlights": ["Dual DSM+Image shared-weight encoders", "(b) 2x2 pastel sub-module grid", "inline uncertainty formula", "bottom legend"]},
+    {"id": 17, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.023", "archetype": "J1", "highlights": ["3 stacked dashed panels with top-left title pills", "dense residual skip arcs", "3D cuboid icon legend"]},
+    {"id": 18, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.06.006", "archetype": "J1", "highlights": ["SegFormer 4-stage hierarchical encoder", "3D overlap patch grid cubes H/4..H/32", "All-MLP decoder"]},
+    {"id": 19, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.034", "archetype": "J3", "highlights": ["Dual F_IMG + F_DEM 3D cubes", "tri-color bottom stage chevron bar", "circular operator badge legend"]},
+    {"id": 20, "issue": 2, "doi": "10.1016/j.isprsjprs.2025.07.037", "archetype": "J3", "highlights": ["Teacher-Student EMA", "3D Rubik's voxel cubes", "orange feature trapezoids", "Gaussian Alignment curve inset"]},
+    {"id": 21, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.036-overview", "archetype": "J5", "highlights": ["LiDAR Retrieval + conditional Trigger -> Reranking", "Database cylinder", "Promotion feedback loop"]},
+    {"id": 22, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.036-backbone", "archetype": "J4", "highlights": ["Nx3 -> Ns x K x 3 point pipeline", "geometric RIF angle/distance inset", "GeM-Pooling"]},
+    {"id": 23, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.036-rerank", "archetype": "J4", "highlights": ["1D score strips", "stacked 2D weight grids W1..W3", "skewed parallelogram Linear/Conv operators"]},
+    {"id": 24, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.032-overview", "archetype": "J5", "highlights": ["Temporal tracking timeline", "pastel Backbone/Memory/Head/Motion zones", "bottom dashed sub-blocks"]},
+    {"id": 25, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.032-memory", "archetype": "J5", "highlights": ["Pink Memory Encoder & Peach Memory Decoder", "Conv3d + Depth-wise cross-correlation"]},
+    {"id": 26, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.031", "archetype": "J6", "highlights": ["Physics-guided DPEM + VAE", "staircase CNN-Transformer UNet", "physics formula box + Gaussian plots", "numbered losses"]},
+    {"id": 27, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.039", "archetype": "J6", "highlights": ["DEM super-resolution", "3D terrain mesh thumbnails", "PixelShuffle frustums", "yellow loss flags"]},
+    {"id": 28, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.026", "archetype": "J1", "highlights": ["3-stage top chevron flow", "dashed projection into 3 color-coded bottom detail cards"]},
+    {"id": 29, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.07.041", "archetype": "J4", "highlights": ["Time-series parcel Rubik's voxel cube R^{HxWxS}", "CFD & PCR dual branch", "solid=Training vs dashed=Inference"]},
+    {"id": 30, "issue": 3, "doi": "10.1016/j.isprsjprs.2025.08.010", "archetype": "J4", "highlights": ["3 bordered panels with bold colored header bars (a)(b)(c)", "Siamese Graph VAE", "full-width bottom Legend"]}
+  ]
+}
